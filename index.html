@@ -358,6 +358,70 @@
 
     .testimonials { grid-template-columns: 1fr 1fr; }
 
+    .showcase-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1.2fr 1fr;
+    }
+
+    .showcase-main {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #eadfcf;
+      min-height: 260px;
+      background: #fff;
+    }
+
+    .showcase-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ai-badge {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      margin: 0;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      border-radius: 999px;
+      color: #9a4b00;
+      background: rgba(255, 245, 224, 0.95);
+      border: 1px solid #ffd89a;
+    }
+
+    .showcase-list {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr;
+    }
+
+    .showcase-item {
+      border: 1px solid #eedfc7;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .showcase-item img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .showcase-item p {
+      margin: 0;
+      padding: 10px 12px;
+      color: #4b5563;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
     .quote {
       font-size: 0.98rem;
       line-height: 1.7;
@@ -500,6 +564,7 @@
       .hero { grid-template-columns: 1fr; }
       .services, .pricing, .testimonials { grid-template-columns: 1fr 1fr; }
       .contact { grid-template-columns: 1fr; }
+      .showcase-grid { grid-template-columns: 1fr; }
       .slide { aspect-ratio: 4 / 3; }
     }
 
@@ -521,6 +586,7 @@
         <nav class="links">
           <a href="#services">服务</a>
           <a href="#store-tour">环境</a>
+          <a href="#pet-showcase">展示</a>
           <a href="#pricing">价格</a>
           <a href="#reviews">评价</a>
           <a href="#contact">预约</a>
@@ -602,6 +668,26 @@
         <button class="dot active" type="button" aria-label="第1张"></button>
         <button class="dot" type="button" aria-label="第2张"></button>
         <button class="dot" type="button" aria-label="第3张"></button>
+      </div>
+    </section>
+
+    <section id="pet-showcase" class="section reveal">
+      <h2 class="section-title">宠物洗护图片展示</h2>
+      <div class="showcase-grid">
+        <article class="showcase-main">
+          <img src="./assets/store/store-02.jpg" alt="宠物洗护主视觉展示（待替换AI图）" loading="lazy" decoding="async" data-fallback="./assets/store/store-fallback.jpg" />
+          <p class="ai-badge">AI 主视觉待替换</p>
+        </article>
+        <div class="showcase-list">
+          <article class="showcase-item">
+            <img src="./assets/store/store-01.jpg" alt="洗护前接待与状态评估" loading="lazy" decoding="async" data-fallback="./assets/store/store-fallback.jpg" />
+            <p>洗护前接待与状态评估，按毛孩子性格调整节奏。</p>
+          </article>
+          <article class="showcase-item">
+            <img src="./assets/store/store-03.jpg" alt="洗护后吹干与造型细节" loading="lazy" decoding="async" data-fallback="./assets/store/store-fallback.jpg" />
+            <p>洗护后吹干与造型细节，保持蓬松和舒适。</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -717,7 +803,7 @@
 
     const slides = document.querySelector(".slides");
     const slideItems = document.querySelectorAll(".slide");
-    const slideImages = document.querySelectorAll("#store-tour .slide img");
+    const fallbackImages = document.querySelectorAll("img[data-fallback]");
     const dots = document.querySelectorAll(".dot");
     const prevBtn = document.querySelector(".carousel-btn.prev");
     const nextBtn = document.querySelector(".carousel-btn.next");
@@ -747,7 +833,7 @@
       img.src = fallback;
     };
 
-    slideImages.forEach((img) => {
+    fallbackImages.forEach((img) => {
       img.addEventListener("error", () => setFallbackImage(img));
     });
 
